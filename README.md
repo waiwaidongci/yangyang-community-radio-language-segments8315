@@ -46,6 +46,7 @@ service/             业务服务包
     decisions.py       Use structured domain evidence and preserve exact quoted provenance.
     desk.py            Capture follow-up questions and enforce reviewed handoff state transitions.
     index.py           Retrieve snapshot-local evidence and produce extractive, reader-bound proofs.
+    intake.py          Register single-language tapes and publish small-cell-suppressed intake gazettes.
     releases.py        Stage immutable source snapshots and cut over atomically to a reviewed edition.
     workflow.py        Wire each guide's actions through the same transactional operator interface.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试

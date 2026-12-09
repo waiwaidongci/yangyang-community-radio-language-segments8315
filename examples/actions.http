@@ -488,3 +488,69 @@ Content-Type: application/json
     "target_language": "es"
   }
 }
+
+###
+
+# 7. 收带登记：每盘单语，同盘重复登记不重复计数。Expected HTTP 200
+POST {{base}}/v1/actions/register-tape-intake
+Content-Type: application/json
+
+{
+  "batch": "harbor-batch",
+  "issue": 1,
+  "tapes": [
+    {"station": "shore-fm", "language": "zh", "tape": "tape-zh-001"},
+    {"station": "shore-fm", "language": "zh", "tape": "tape-zh-002"},
+    {"station": "shore-fm", "language": "zh", "tape": "tape-zh-003"},
+    {"station": "shore-fm", "language": "es", "tape": "tape-es-001"},
+    {"station": "shore-fm", "language": "es", "tape": "tape-es-002"}
+  ]
+}
+
+###
+
+# 8. 馆内回读：返回实收盘数，不做抑制。Expected HTTP 200
+POST {{base}}/v1/actions/read-tape-intake-totals
+Content-Type: application/json
+
+{
+  "batch": "harbor-batch",
+  "issue": 1,
+  "stations": ["shore-fm"]
+}
+
+###
+
+# 9. 出刊：es 仅 2 盘且为唯一被抑制语种，total 返回 null。带 Idempotency-Key 可安全重试
+POST {{base}}/v1/actions/publish-intake-gazette
+Content-Type: application/json
+Idempotency-Key: gazette-harbor-issue-1
+
+{
+  "batch": "harbor-batch",
+  "issue": 1,
+  "stations": ["shore-fm"]
+}
+
+###
+
+# 10. 读取已刊出公报。Expected HTTP 200
+POST {{base}}/v1/actions/read-intake-gazette
+Content-Type: application/json
+
+{
+  "batch": "harbor-batch",
+  "issue": 1,
+  "stations": ["shore-fm"]
+}
+
+###
+
+# 11. 同批各期对照（内部）。Expected HTTP 200
+POST {{base}}/v1/actions/compare-intake-batch-issues
+Content-Type: application/json
+
+{
+  "batch": "harbor-batch",
+  "stations": ["shore-fm"]
+}

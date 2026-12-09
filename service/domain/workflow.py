@@ -1,5 +1,5 @@
 """Wire each guide's actions through the same transactional operator interface."""
-from . import audiences, decisions, desk, index, releases
+from . import audiences, decisions, desk, index, intake, releases
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     audiences.configure(db)
     index.configure(db)
     desk.configure(db)
+    intake.configure(db)
 
 
 def stage(db, data):
@@ -41,6 +42,15 @@ ACTIONS = {
     "prepare-evidence-copy": desk.prepare,
     "issue-evidence-copy": desk.issue,
     "withdraw-evidence-copy": desk.withdraw,
+    "register-tape-intake": intake.register_tapes,
+    "publish-intake-gazette": intake.publish_gazette,
+    "read-tape-intake-totals": intake.read_intake_totals,
+    "read-intake-gazette": intake.read_gazette,
+    "compare-intake-batch-issues": intake.compare_batch_issues,
 }
 
-REPLAY_ACTIONS = set()
+# 写操作可凭 Idempotency-Key 安全重试；馆内回读与公报读取始终重读最新状态。
+REPLAY_ACTIONS = {
+    "register-tape-intake",
+    "publish-intake-gazette",
+}

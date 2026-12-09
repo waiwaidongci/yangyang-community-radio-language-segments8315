@@ -28,10 +28,10 @@ def inspect(path, *, expected_digest=None):
         if integrity(db) != ['ok']:
             raise ValueError('Snapshot failed SQLite validation')
         tables = db.execute('''SELECT name FROM sqlite_schema WHERE type='table'
-            AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 101''').fetchall()
+            AND name NOT LIKE 'sqlite_%' ORDER BY name LIMIT 201''').fetchall()
         count = len(tables)
-        if count > 100:
-            raise ValueError('Snapshot schema has more than 100 application tables')
+        if count > 200:
+            raise ValueError('Snapshot schema has more than 200 application tables')
         table_sizes = {name: db.execute('SELECT count(*) FROM ' + quote_identifier(name)).fetchone()[0]
                        for (name,) in tables}
     stat = source.stat()
